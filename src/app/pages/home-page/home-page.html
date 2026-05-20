@@ -1,0 +1,40 @@
+<main class="project-carousel" aria-label="Illusion Lab projects carousel">
+  <a routerLink="/" class="brand" aria-label="Back to Illusion Lab entrance">
+    <img src="/assets/images/illusionLabLOGO.svg" alt="Illusion Lab" />
+  </a>
+
+  @for (slide of slides; track slide.id; let index = $index) {
+    <section
+      class="project-slide"
+      [ngClass]="{ active: activeIndex() === index, previous: activeIndex() > index }"
+      [style.background-image]="'url(' + slide.background + ')'"
+      [attr.aria-hidden]="activeIndex() !== index"
+    >
+      <div class="shade"></div>
+      <img class="project-figure" [src]="slide.figure" alt="" />
+
+      <div class="copy">
+        <p class="eyebrow">{{ slide.eyebrow }}</p>
+        <img class="project-logo" [src]="slide.logo" [alt]="slide.title" />
+        <h1>{{ slide.title }}</h1>
+        <p class="description">{{ slide.description }}</p>
+        <a [routerLink]="slide.route" class="enter-link">ENTER</a>
+      </div>
+    </section>
+  }
+
+  <div class="controls" aria-label="Carousel controls">
+    <button type="button" class="arrow" (click)="previous()" aria-label="Previous project">‹</button>
+    <div class="dots">
+      @for (slide of slides; track slide.id; let index = $index) {
+        <button
+          type="button"
+          [class.active]="activeIndex() === index"
+          (click)="setActive(index)"
+          [attr.aria-label]="'Show ' + slide.title"
+        ></button>
+      }
+    </div>
+    <button type="button" class="arrow" (click)="next()" aria-label="Next project">›</button>
+  </div>
+</main>

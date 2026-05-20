@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "IllusionGlitch";
+  src: url("/assets/fonts/瀞ノグリッチ明朝H1.otf") format("opentype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html.ms-locked-page,
+html.ms-locked-page body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+}

@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "id": "illusion-lab-reboot",
+      "name": "Illusion Lab Reboot",
+      "stack": ["Angular 21", "json-server"],
+      "status": "scaffolded",
+      "repo": "https://github.com/Nemohuang1104/illusionLab_vite"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Rebuild Angular workspace",
+      "done": true
+    },
+    {
+      "id": 2,
+      "title": "Map legacy Vite pages into Angular routes",
+      "done": false
+    },
+    {
+      "id": 3,
+      "title": "Move shared data into json-server resources",
+      "done": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<main class="enter-page">
+  <button
+    type="button"
+    class="scroll-cue"
+    [class.final]="step() === 3"
+    (click)="activateCue()"
+    [attr.aria-label]="step() === 3 ? 'Enter projects carousel' : 'Next entrance slide'"
+  >
+    <div class="circle">
+      <div class="circle-inner"></div>
+    </div>
+    <p>{{ step() === 3 ? 'enter' : 'scroll' }}</p>
+  </button>
+
+  <nav class="step-nav" aria-label="Entrance slides">
+    <button type="button" [class.active]="step() === 1" (click)="goToStep(1)">01</button>
+    <button type="button" [class.active]="step() === 2" (click)="goToStep(2)">02</button>
+    <button type="button" [class.active]="step() === 3" (click)="goToStep(3)">03</button>
+  </nav>
+
+  <section class="movie">
+    <article class="enter-slide slide-one" [class.active]="step() === 1">
+      <div class="slide-content intro-text">
+        <div class="line">
+          <h1>沉浸式體驗</h1>
+          <h1>Immersive Experience</h1>
+        </div>
+        <p>
+          是一種讓參與者完全投入於特定環境或故事中的感官體驗，打破傳統觀眾和表演者之間的界線，
+          使參與者成為體驗的一部分，進而達到更深層次的情感和心理共鳴。
+        </p>
+      </div>
+    </article>
+
+    <article class="enter-slide slide-two" [class.active]="step() === 2">
+      <div class="slide-content story">
+        <p>
+        我們將帶你進入一個充滿驚喜與探索的沉浸式體驗世界。無論你是渴望找到命運、探索宇宙的奧秘，
+        還是尋求內心的平靜，我們的獨特活動將為你創造前所未有的感官盛宴。
+        </p>
+      </div>
+    </article>
+
+    <article class="enter-slide slide-three" [class.active]="step() === 3">
+      <div class="slide-content actor">
+        <img src="/assets/images/illusionLabLOGO.svg" alt="Illusion Lab" />
+        <p>Choose your doorway into the experience.</p>
+      </div>
+    </article>
+  </section>
+</main>

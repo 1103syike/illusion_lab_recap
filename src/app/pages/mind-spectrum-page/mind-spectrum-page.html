@@ -1,0 +1,82 @@
+<main class="ms-page" [class]="'ms-page ms-page--scene-' + activeScene()">
+  <a routerLink="/home" class="ms-page__back">Illusion Lab</a>
+
+  <section class="ms-stage" aria-label="Mind Spectrum remastered">
+    <div class="ms-stage__wash"></div>
+    <div class="ms-stage__paper"></div>
+
+    <img class="ms-decor ms-decor--cloud-a" src="/assets/images/ms/MyPrince/cloud9.png" alt="" />
+    <img class="ms-decor ms-decor--cloud-b" src="/assets/images/ms/MyPrince/cloud9.png" alt="" />
+    <img class="ms-decor ms-decor--moon" src="/assets/images/ms/MyPrince/moon9.png" alt="" />
+    <img class="ms-decor ms-decor--star-a" src="/assets/images/ms/MyPrince/star99.png" alt="" />
+    <img class="ms-decor ms-decor--star-b" src="/assets/images/ms/MyPrince/star99.png" alt="" />
+    <img class="ms-decor ms-decor--star-c" src="/assets/images/ms/MyPrince/star99.png" alt="" />
+
+    <section class="ms-scene ms-scene--hero" [class.is-active]="isScene(0)">
+      <img class="ms-scene__logo" src="/assets/images/ms/MyPrince/floatingText.png" alt="Mind Spectrum" />
+      <div class="ms-boy" aria-hidden="true">
+        <img class="ms-boy__part ms-boy__part--book" src="/assets/images/ms/MyPrince/flying_book.png" alt="" />
+        <img class="ms-boy__part ms-boy__part--left-hand" src="/assets/images/ms/MyPrince/boy_left_hand.png" alt="" />
+        <img class="ms-boy__part ms-boy__part--left-foot" src="/assets/images/ms/MyPrince/boy_left_foot.png" alt="" />
+        <img class="ms-boy__part ms-boy__part--right-foot" src="/assets/images/ms/MyPrince/boy_right_foot.png" alt="" />
+        <img class="ms-boy__part ms-boy__part--body" src="/assets/images/ms/MyPrince/boy_body.png" alt="" />
+        <img class="ms-boy__part ms-boy__part--right-hand" src="/assets/images/ms/MyPrince/boy_right_hand.png" alt="" />
+        <img class="ms-boy__part ms-boy__part--head" src="/assets/images/ms/MyPrince/boy_head.png" alt="" />
+      </div>
+    </section>
+
+    <section class="ms-scene ms-scene--quote" [class.is-active]="isScene(1)">
+      <img class="ms-scene__intro" src="/assets/images/ms/MyPrince/IntroText.png" alt="Mind Spectrum introduction" />
+    </section>
+
+    <section class="ms-scene ms-scene--book-closed" [class.is-active]="isScene(2)">
+      <div class="ms-book ms-book--closed" aria-hidden="true">
+        <div class="ms-book__page ms-book__page--back"></div>
+        <div class="ms-book__page ms-book__page--paper"></div>
+        <div class="ms-book__page ms-book__page--front">
+          <div class="ms-book__border"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-scene ms-scene--book-open" [class.is-active]="isScene(3)">
+      <div class="ms-book ms-book--open" aria-hidden="true">
+        <div class="ms-book__spread ms-book__spread--left"></div>
+        <div class="ms-book__spread ms-book__spread--right"></div>
+        <div class="ms-book__crease"></div>
+      </div>
+    </section>
+
+    <section class="ms-scene ms-scene--story-one" [class.is-active]="isScene(4)">
+      <img class="ms-story__road" src="/assets/images/ms/road_image.png" alt="" />
+      <img class="ms-story__image ms-story__image--book" src="/assets/images/ms/IMG_0141.png" alt="" />
+      <img class="ms-story__image ms-story__image--girls" src="/assets/images/ms/intro_1_girls.png" alt="" />
+      <img class="ms-story__text ms-story__text--one" src="/assets/images/ms/text.png" alt="Story text one" />
+    </section>
+
+    <section class="ms-scene ms-scene--story-two" [class.is-active]="isScene(5)">
+      <img class="ms-story__image ms-story__image--bear" src="/assets/images/ms/bear.png" alt="" />
+      <img class="ms-story__text ms-story__text--two" src="/assets/images/ms/text2.png" alt="Story text two" />
+      <img class="ms-story__image ms-story__image--rihno" src="/assets/images/ms/rihno.png" alt="" />
+      <img class="ms-story__text ms-story__text--three" src="/assets/images/ms/text3.png" alt="Story text three" />
+    </section>
+
+    <section class="ms-scene ms-scene--ticket" [class.is-active]="isScene(6)">
+      <img class="ms-story__image ms-story__image--girl" src="/assets/images/ms/myGirl.png" alt="" />
+      <img class="ms-story__text ms-story__text--four" src="/assets/images/ms/text4.png" alt="Story text four" />
+      <a routerLink="/MS_Ticket_step0" class="ms-story__ticket" aria-label="Mind Spectrum ticket"></a>
+    </section>
+
+    <nav class="ms-page__dots" aria-label="Mind Spectrum scenes">
+      @for (scene of [0, 1, 2, 3, 4, 5, 6]; track scene) {
+        <button
+          type="button"
+          class="ms-page__dot"
+          [class.is-active]="isScene(scene)"
+          [attr.aria-label]="'Go to scene ' + (scene + 1)"
+          (click)="goToScene(scene)"
+        ></button>
+      }
+    </nav>
+  </section>
+</main>

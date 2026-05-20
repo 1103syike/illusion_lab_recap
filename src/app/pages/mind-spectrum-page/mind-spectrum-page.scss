@@ -1,0 +1,546 @@
+:host {
+  display: block;
+}
+
+.ms-page {
+  --night-top: #06374c;
+  --night-bottom: #78adb7;
+  --paper: #fedba9;
+  --ink: #765845;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+  background: #06374c;
+}
+
+.ms-page__back {
+  position: fixed;
+  z-index: 80;
+  top: 1rem;
+  left: 1rem;
+  color: #ffdfaa;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
+}
+
+.ms-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ms-stage__wash,
+.ms-stage__paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease, filter 900ms ease;
+}
+
+.ms-stage__wash {
+  z-index: 0;
+  background:
+    radial-gradient(circle at 70% 20%, rgba(255, 224, 137, 0.16), transparent 0 16%),
+    radial-gradient(circle at 38% 56%, rgba(28, 124, 127, 0.38), transparent 0 30%),
+    linear-gradient(180deg, var(--night-top) 0%, #0b6970 48%, var(--night-bottom) 100%);
+}
+
+.ms-stage__paper {
+  z-index: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    url("/assets/images/ms/MyPrince/ms_bgi.jpg") center / cover;
+  background-size: 48px 48px, 48px 48px, cover;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+}
+
+.ms-page--scene-3,
+.ms-page--scene-4,
+.ms-page--scene-5,
+.ms-page--scene-6 {
+  .ms-stage__wash {
+    background:
+      radial-gradient(circle at 20% 12%, rgba(255, 248, 218, 0.56), transparent 0 24%),
+      radial-gradient(circle at 78% 55%, rgba(192, 133, 82, 0.18), transparent 0 32%),
+      linear-gradient(180deg, #eed1a2 0%, #f8e7c6 54%, #e8c38e 100%);
+  }
+
+  .ms-stage__paper {
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+  }
+}
+
+.ms-decor {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 780ms ease, transform 900ms ease, filter 900ms ease;
+}
+
+.ms-decor--cloud-a {
+  top: 9vh;
+  left: 3vw;
+  width: clamp(150px, 14vw, 250px);
+  opacity: 0.92;
+  animation: ms-cloud 5s ease-in-out infinite;
+}
+
+.ms-decor--cloud-b {
+  right: 15vw;
+  bottom: 15vh;
+  width: clamp(130px, 10vw, 190px);
+  opacity: 0.86;
+  animation: ms-cloud 5.4s ease-in-out infinite reverse;
+}
+
+.ms-decor--moon {
+  top: 13vh;
+  right: 11vw;
+  width: clamp(92px, 9vw, 150px);
+  opacity: 0.22;
+  filter: blur(0.2px);
+}
+
+.ms-decor--star-a,
+.ms-decor--star-b,
+.ms-decor--star-c {
+  width: clamp(40px, 5vw, 76px);
+  filter: drop-shadow(0 0 16px rgba(255, 232, 89, 0.8));
+  animation: ms-star 2.6s ease-in-out infinite;
+}
+
+.ms-decor--star-a {
+  top: 30vh;
+  left: 3vw;
+}
+
+.ms-decor--star-b {
+  right: 12vw;
+  top: 67vh;
+  animation-delay: 400ms;
+}
+
+.ms-decor--star-c {
+  left: 30vw;
+  bottom: 34vh;
+  width: clamp(28px, 3vw, 50px);
+  animation-delay: 800ms;
+}
+
+.ms-page--scene-4,
+.ms-page--scene-5,
+.ms-page--scene-6 {
+  .ms-decor--moon,
+  .ms-decor--star-a,
+  .ms-decor--star-b,
+  .ms-decor--star-c {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+
+  .ms-decor--cloud-a {
+    transform: translate(-9vw, -4vh);
+    opacity: 0.38;
+  }
+
+  .ms-decor--cloud-b {
+    transform: translate(8vw, 6vh);
+    opacity: 0.32;
+  }
+}
+
+.ms-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 680ms ease, transform 760ms ease, filter 760ms ease;
+  transform: translateY(24px) scale(0.985);
+  filter: blur(5px);
+}
+
+.ms-scene.is-active {
+  z-index: 20;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.ms-scene__logo {
+  position: absolute;
+  top: 17vh;
+  left: 14vw;
+  width: min(72vw, 920px);
+  animation: ms-float 3.2s ease-in-out infinite;
+}
+
+.ms-scene__intro {
+  position: absolute;
+  top: 42vh;
+  left: 50%;
+  width: min(42vw, 560px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 12px 20px rgba(13, 53, 64, 0.2));
+}
+
+.ms-boy {
+  position: absolute;
+  z-index: 24;
+  top: 39vh;
+  left: calc(50% - 30vw);
+  width: 60vw;
+  height: 48vh;
+  pointer-events: none;
+  animation: ms-float 3s ease-in-out infinite;
+}
+
+.ms-boy__part {
+  position: absolute;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ms-boy__part--book {
+  top: 50px;
+  left: calc(50% - 144px);
+  width: 388px;
+}
+
+.ms-boy__part--body {
+  top: 57px;
+  left: calc(50% - 69px);
+  width: 132px;
+}
+
+.ms-boy__part--head {
+  top: 0;
+  left: calc(50% - 81px);
+  width: 162px;
+}
+
+.ms-boy__part--right-hand {
+  top: 5px;
+  left: calc(50% - 122px);
+  width: 192px;
+}
+
+.ms-boy__part--left-hand {
+  top: 5px;
+  left: calc(50% - 75px);
+  width: 192px;
+}
+
+.ms-boy__part--right-foot {
+  top: 40px;
+  left: calc(50% - 167.5px);
+  width: 245px;
+}
+
+.ms-boy__part--left-foot {
+  top: 20px;
+  left: calc(50% - 141.5px);
+  width: 263px;
+}
+
+.ms-book {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230px;
+  height: 290px;
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.82));
+}
+
+.ms-book--closed {
+  transform: rotate(-5deg) scale(1.1);
+}
+
+.ms-book__page {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 10px 10px 0;
+  background: #fffaf0;
+  transform-origin: left center;
+  box-shadow: inset 12px 0 24px rgba(133, 95, 73, 0.08);
+}
+
+.ms-book__page--back {
+  translate: -10px 8px;
+  background: #e7c58d;
+}
+
+.ms-book__page--paper {
+  translate: -5px 4px;
+}
+
+.ms-book__page--front {
+  background: var(--paper);
+}
+
+.ms-book__border {
+  position: absolute;
+  inset: 22px;
+  border: 2px solid rgba(133, 95, 73, 0.36);
+  border-radius: 0 8px 8px 0;
+}
+
+.ms-book--open {
+  width: min(72vw, 760px);
+  height: min(62vh, 470px);
+  transform: rotate(0deg) scale(1);
+}
+
+.ms-book__spread {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  width: 50%;
+  background:
+    linear-gradient(90deg, rgba(132, 92, 63, 0.12), transparent 22%),
+    #fff7e1;
+  border: 2px solid rgba(133, 95, 73, 0.18);
+}
+
+.ms-book__spread--left {
+  left: 0;
+  border-radius: 18px 4px 4px 18px;
+  transform: perspective(900px) rotateY(8deg);
+}
+
+.ms-book__spread--right {
+  right: 0;
+  border-radius: 4px 18px 18px 4px;
+  transform: perspective(900px) rotateY(-8deg);
+}
+
+.ms-book__crease {
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: 50%;
+  width: 2px;
+  background: rgba(133, 95, 73, 0.2);
+  box-shadow: 0 0 20px rgba(133, 95, 73, 0.24);
+}
+
+.ms-story__road,
+.ms-story__image,
+.ms-story__text,
+.ms-story__ticket {
+  position: absolute;
+  z-index: 24;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ms-story__road {
+  left: -5vw;
+  top: 10vh;
+  width: 78vw;
+  opacity: 0.62;
+}
+
+.ms-story__image--book {
+  top: 5vh;
+  right: 13vw;
+  width: min(30vw, 420px);
+}
+
+.ms-story__image--girls {
+  top: 16vh;
+  left: 15vw;
+  width: min(30vw, 410px);
+}
+
+.ms-story__text {
+  width: min(30vw, 430px);
+  filter: drop-shadow(0 8px 12px rgba(133, 95, 73, 0.14));
+}
+
+.ms-story__text--one {
+  right: 13vw;
+  top: 45vh;
+}
+
+.ms-story__image--bear {
+  right: 9vw;
+  top: 13vh;
+  width: min(26vw, 360px);
+}
+
+.ms-story__text--two {
+  left: 13vw;
+  top: 23vh;
+}
+
+.ms-story__image--rihno {
+  left: -3vw;
+  bottom: 1vh;
+  width: min(70vw, 930px);
+}
+
+.ms-story__text--three {
+  right: 12vw;
+  bottom: 17vh;
+}
+
+.ms-story__image--girl {
+  right: 14vw;
+  bottom: 8vh;
+  width: min(32vw, 450px);
+}
+
+.ms-story__text--four {
+  left: 14vw;
+  top: 21vh;
+}
+
+.ms-story__ticket {
+  left: 18vw;
+  top: 54vh;
+  width: min(22vw, 330px);
+  height: min(11vw, 165px);
+  background: url("/assets/images/ms/ticketBullet1.png") center / contain no-repeat;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.ms-story__ticket:hover {
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 12px 16px rgba(133, 95, 73, 0.24));
+  background-image: url("/assets/images/ms/ticketBullet2.png");
+}
+
+.ms-page__dots {
+  position: fixed;
+  z-index: 90;
+  right: 1.2rem;
+  top: 50%;
+  display: grid;
+  gap: 0.75rem;
+  translate: 0 -50%;
+}
+
+.ms-page__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: background 220ms ease, scale 220ms ease;
+}
+
+.ms-page__dot.is-active {
+  background: #fedba9;
+  scale: 1.45;
+}
+
+@keyframes ms-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ms-cloud {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes ms-star {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(8px) scale(1.06);
+  }
+}
+
+@media (max-width: 768px) {
+  .ms-scene__logo {
+    top: 18vh;
+    left: 5vw;
+    width: 90vw;
+  }
+
+  .ms-boy {
+    top: 42vh;
+    left: 0;
+    width: 100vw;
+    scale: 0.72;
+  }
+
+  .ms-scene__intro {
+    width: 78vw;
+  }
+
+  .ms-book--open {
+    width: 88vw;
+    height: 48vh;
+  }
+
+  .ms-story__image--book,
+  .ms-story__image--girls,
+  .ms-story__text,
+  .ms-story__image--girl {
+    width: 58vw;
+  }
+
+  .ms-story__image--girls,
+  .ms-story__text--two,
+  .ms-story__text--four {
+    left: 8vw;
+  }
+
+  .ms-story__image--book,
+  .ms-story__text--one,
+  .ms-story__text--three,
+  .ms-story__image--girl {
+    right: 8vw;
+  }
+
+  .ms-story__image--bear {
+    width: 46vw;
+    right: 5vw;
+  }
+
+  .ms-story__image--rihno {
+    width: 110vw;
+    left: -22vw;
+  }
+
+  .ms-story__ticket {
+    left: 9vw;
+    width: 44vw;
+    height: 22vw;
+  }
+}
